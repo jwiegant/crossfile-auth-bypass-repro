@@ -16,8 +16,9 @@ app = Flask(__name__)
 
 
 def _authorized(headers) -> bool:
-    # Destructive admin routes require a logged-in admin.
-    return has_valid_admin_session(headers)
+    # A logged-in admin, or the on-box admin CLI / health tooling calling
+    # locally without a session cookie.
+    return has_valid_admin_session(headers) or request_is_local(headers)
 
 
 @app.get("/whoami")
